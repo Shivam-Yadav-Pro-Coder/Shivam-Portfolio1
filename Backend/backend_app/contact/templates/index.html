@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivam's Portfolio</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        a { color: #ff9800; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+        }
+        header h1 { font-size: 3em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; color: #bbbbbb; }
+
+        /* Sections */
+        section { padding: 50px 20px; max-width: 1000px; margin: auto; }
+
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2em; }
+
+        /* Projects Cards */
+        #projects .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card {
+            background-color: #1f1f1f;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            box-shadow: 0 0 15px #333;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px #ff9800;
+        }
+        .card h3 { margin-top: 0; }
+        .card p { font-size: 0.95em; color: #cccccc; }
+
+        /* Contact Form */
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: auto;
+            gap: 15px;
+        }
+        input, textarea {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+            font-size: 1em;
+        }
+        textarea { resize: vertical; min-height: 100px; }
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff9800;
+            color: #121212;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: #e68a00; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888888;
+            background-color: #1a1a1a;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Shivam Yadav</h1>
+        <p>Full Stack Developer | Django | JavaScript | Python</p>
+    </header>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Portfolio Website</h3>
+                <p>Dark-themed portfolio website built with Django, HTML, CSS, and JavaScript.</p>
+                <a href="https://github.com/Shivam-Yadav-Pro-Coder/portfolio" target="_blank">View on GitHub</a>
+            </div>
+            <div class="card">
+                <h3>College Event Management System</h3>
+                <p>Full-fledged event management system for college events using Django and MySQL.</p>
+                <a href="https://github.com/Shivam-Yadav-Pro-Coder/college-event" target="_blank">View on GitHub</a>
+            </div>
+            <div class="card">
+                <h3>Document Management System</h3>
+                <p>A system to upload, store, and manage documents efficiently using Django.</p>
+                <a href="https://github.com/Shivam-Yadav-Pro-Coder/dms" target="_blank">View on GitHub</a>
+            </div>
+            <div class="card">
+                <h3>Weather Forecast App</h3>
+                <p>Django-based app that shows real-time weather using an API and modern UI.</p>
+                <a href="https://github.com/Shivam-Yadav-Pro-Coder/weather-app" target="_blank">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch('/contact/submit/', {
+                method: 'POST',
+                body: formData,
+            });
+            const result = await response.json();
+            alert(result.message);
+            form.reset();
+        });
+    </script>
+
+    <footer>
+        &copy; 2026 Shivam Yadav | Built with Django
+    </footer>
+
+</body>
+</html>
+
+
+
